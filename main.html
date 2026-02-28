@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>SERVERIS UŽIMTAS</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      height:100vh;
+      overflow:hidden;
+      background:#000;
+      color:#f0f0f0;
+      font-family:Arial, Helvetica, sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+      cursor:pointer;
+      position:relative;
+    }
+    audio {
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100%;
+      z-index:-2;
+      opacity:0;
+    }
+    .overlay {
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.85);
+      z-index:-1;
+    }
+    .container {
+      max-width:720px;
+      width:100%;
+      z-index:10;
+    }
+    h1 {
+      font-size:clamp(3.2rem, 8vw, 5.2rem);
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:3px;
+      margin-bottom:20px;
+      line-height:1.1;
+    }
+    .motto {
+      font-size:clamp(1.8rem, 5vw, 2.6rem);
+      color:#ccc;
+      margin:20px 0 40px;
+      line-height:1.35;
+      max-width:780px;
+    }
+    .text {
+      font-size:clamp(1.3rem, 4vw, 1.6rem);
+      line-height:1.7;
+      max-width:720px;
+      margin-bottom:40px;
+      color:#ddd;
+    }
+    .ip-box {
+      font-family:'Courier New', monospace;
+      font-size:clamp(1.6rem, 4.5vw, 2rem);
+      background:rgba(255,255,255,0.02);
+      border:1px solid #444;
+      padding:18px 35px;
+      margin:35px 0 50px;
+      border-radius:4px;
+      box-shadow:0 0 15px rgba(255,255,255,0.02);
+    }
+    .banditai {
+      font-size:clamp(2.8rem, 7vw, 4.2rem);
+      font-weight:bold;
+      margin:30px 0 20px;
+      letter-spacing:4px;
+    }
+    .discord {
+      font-size:clamp(2.2rem, 6vw, 3.5rem);
+      margin-bottom:40px;
+      letter-spacing:2px;
+    }
+    .click {
+      font-size:clamp(1.4rem, 4vw, 1.8rem);
+      color:#999;
+    }
+
+    /* Blue Bands themed background + 💷💶 rain */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #001122 0%, #002b4f 50%, #001122 100%);
+      animation: bgPulse 12s infinite alternate;
+      z-index: -2;
+    }
+    @keyframes bgPulse {
+      0%   { opacity: 0.75; }
+      100% { opacity: 0.95; }
+    }
+
+    .emoji-rain {
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:5;
+    }
+    .emoji {
+      position:absolute;
+      top:-80px;
+      font-size:clamp(2rem, 5vw, 4rem);
+      opacity:0.5;
+      animation:fall linear infinite;
+      white-space:nowrap;
+      text-shadow:0 0 10px #40c4ff;
+    }
+    @keyframes fall {
+      to { transform:translateY(100vh); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+
+<audio id="bg-audio" loop>
+  <source src="http://tmpfiles.org/dl/26644325/himnasslapban.mp3" type="audio/mpeg">
+  Tavo naršyklė nepalaiko garso.
+</audio>
+
+<div class="emoji-rain" id="emojiRain"></div>
+
+<div class="overlay"></div>
+
+<div class="container">
+  <h1>SERVERIS UŽRAKINTAS</h1>
+  
+  <div class="motto">JŪSŲ SERVERIS ŠLAPIŪJŲ BANDITŲ RANKOSE</div>
+  
+  <div class="text">
+    Mes jau esame viduje.<br>
+    Viskas stebima realiu laiku.<br>
+    Failai, slaptažodžiai, atsarginės kopijos – viskas mūsų.<br>
+    Bet koks bandymas atgauti kontrolę baigsis failų praradimu.
+  </div>
+
+  <div class="ip-box">
+    TAVO IP: <span id="ip">kraunama...</span>
+  </div>
+
+  <div class="banditai">ŠLAPIEJI BANDITAI</div>
+  
+  <div class="discord">discord.gg/banditai</div>
+
+  <div class="click">@Rolex @Peleda @Honeypack :)</div>
+</div>
+
+<script>
+// IP rodymas
+fetch('https://api.ipify.org?format=json')
+  .then(r => r.json())
+  .then(d => {
+    document.getElementById('ip').textContent = d.ip;
+  })
+  .catch(() => {
+    document.getElementById('ip').textContent = '(negalima nustatyti)';
+  });
+
+// Garso ir Discord logika
+const discord = 'https://discord.gg/BANDITAI';
+const audio = document.getElementById('bg-audio');
+
+function handleClick() {
+  for (let i = 0; i < 5; i++) {
+    window.open(discord, '_blank');
+  }
+  
+  const interval = setInterval(() => {
+    window.open(discord, '_blank');
+  }, 800);
+  
+  setTimeout(() => clearInterval(interval), 12000);
+
+  audio.volume = 0.4;
+  audio.currentTime = 0;
+  audio.play().catch(e => console.log('Garsas nepaleistas:', e));
+}
+
+document.body.addEventListener('click', handleClick);
+document.body.addEventListener('touchstart', handleClick);
+
+// 💷💶 emoji rain
+const emojis = ['💷', '💶'];
+
+function createEmoji() {
+  const emoji = document.createElement('div');
+  emoji.classList.add('emoji');
+  emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  emoji.style.left = Math.random() * 100 + 'vw';
+  emoji.style.animationDuration = Math.random() * 8 + 12 + 's';
+  emoji.style.opacity = Math.random() * 0.3 + 0.4;
+  emoji.style.fontSize = Math.random() * 1.5 + 2.5 + 'rem';
+  document.querySelector('.emoji-rain').appendChild(emoji);
+  
+  setTimeout(() => emoji.remove(), 20000);
+}
+
+setInterval(createEmoji, 800);
+for (let i = 0; i < 25; i++) createEmoji();
+</script>
+
+</body>
+</html>
